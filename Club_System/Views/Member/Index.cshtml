@@ -1,0 +1,35 @@
+﻿@model List<Member>
+
+	<h2>Members</h2>
+
+<br />
+<a href="/Member/Add" class="btn btn-primary">Add New Member</a>
+
+<br />
+
+<table class="table" border="1">
+
+	<tr>
+		<th>Id</th>
+		<th>Name</th>
+		<th>Phone</th>
+		<th class="text-danger">Delete</th>
+		<th class="text-success">Update</th>
+	</tr>
+
+	@foreach (var i in Model)
+	{
+		<tr>
+			<td>@i.MemberId</td>
+			<td>@i.Name</td>
+			<td>@i.Phone</td>
+			<td>
+				<a href="/Member/Delete/@i.MemberId" class="btn btn-danger">Delete</a>
+			</td>
+			<td>
+				<a href="/Member/Update/@i.MemberId" class="btn btn-outline-success">Update</a>
+			</td>
+		</tr>
+	}
+
+</table>

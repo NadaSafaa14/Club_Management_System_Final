@@ -1,0 +1,46 @@
+﻿@model List<ClubActivity>
+
+	<h2>Activities</h2>
+
+	<br/>
+	<a href="/ClubActivity/Add" class="btn btn-primary">Add New Activity</a>
+
+	<br/>
+
+	<form asp-action="Index" method="get">
+
+		<div>
+			<label>Name</label>
+			<input name="name" />
+		</div>
+		<button class="btn btn-primary">Search</button>
+	</form>
+
+	<table class="table" border="1">
+
+		<tr>
+			<th>Id</th>
+			<th>Name</th>
+			<th>Type</th>
+			<th>Duration</th>
+			<th class="text-danger">Delete</th>
+			<th class="text-success">Update</th>
+		</tr>
+
+		@foreach(var i in Model)
+		{
+			<tr>
+				<td>@i.ActivityId</td>
+				<td>@i.Name</td>
+				<td>@i.Type</td>
+				<td>@i.Duration</td>
+				<td>
+					<a href="/ClubActivity/Delete/@i.ActivityId" class="btn btn-danger">Delete</a>
+				</td>
+				<td>
+					<a href="/ClubActivity/Update/@i.ActivityId" class="btn btn-outline-success">Update</a>
+				</td>
+			</tr>
+		}
+
+	</table>

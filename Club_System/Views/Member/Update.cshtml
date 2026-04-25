@@ -1,0 +1,20 @@
+﻿@model Member
+
+<h2>Update Member</h2>
+
+<form method="post" asp-action="Update">
+	<input type="hidden" asp-for="MemberId" />
+	<div class="form-control">
+		<label>Name</label>
+		<input asp-for="Name" class="form-control" />
+	</div>
+	<br />
+	<div class="form-control">
+		<label>Phone</label>
+		<input asp-for="Phone" class="form-control" />
+		<span asp-validation-for="Phone" class="text-danger"></span>
+	</div>
+	<br />
+	<button type="submit" class="btn btn-primary">Update Member</button>
+
+</form>

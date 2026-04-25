@@ -1,0 +1,26 @@
+﻿@model ClubActivity
+
+<h2>Update Club Activity</h2>
+
+<form method="post" asp-action="Update">
+
+	<input type="hidden" asp-for="ActivityId" />
+
+	<div class="form-control">
+		<label>Name</label>
+		<input asp-for="Name" class="form-control" />
+	</div>
+	<br />
+	<div class="form-control">
+		<label>Type</label>
+		<input asp-for="Type" class="form-control" />
+	</div>
+	<br />
+	<div class="form-control">
+		<label>Duration</label>
+		<input asp-for="Duration" class="form-control" />
+	</div>
+	<br />
+	<button type="submit" class="btn btn-primary">Update Activity</button>
+
+</form>
